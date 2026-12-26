@@ -1,0 +1,87 @@
+# Tạo bởi `python agent.py setup`. Bạn có thể sửa trực tiếp file này.
+
+# Agent chấm điểm tin dựa trên phần này.
+[site]
+url = "https://thebakerscounter.org"
+sitemap_url = ""
+niche = "home baking"
+description = "Recipes, how-to guides and product comparisons that help home bakers bake better and choose the right equipment."
+audience = "Home bakers in the United States, from beginners to serious hobbyists"
+market = "US"
+affiliate_program = "Amazon Associates (planned, not yet registered)"
+affiliate_products = ["stand mixers", "hand mixers", "baking pans and sheets", "Dutch ovens and bread tools", "kitchen scales", "thermometers", "decorating tools", "countertop ovens"]
+preferred_formats = ["recipe", "how-to guide", "product comparison"]
+categories = ["bread and sourdough", "cookies", "cakes and cupcakes", "pastry", "baking tools", "baking tips"]
+avoid = ["corporate mergers and executive appointments", "industrial bakery equipment", "medical or weight-loss claims"]
+notes = []
+
+# window_hours: chỉ lấy tin trong khoảng này. min_score: ngưỡng điểm để thành topic.
+# max_candidates: số tin tối đa gửi cho AI mỗi lần. ideas: số topic tối đa mỗi lần.
+[run]
+window_hours = 72
+max_candidates = 40
+min_score = 6.0
+ideas = 5
+article_language = "English"
+language_code = "en"
+explain_language = "Vietnamese"
+
+# Tỷ trọng từng tiêu chí trong điểm cuối.
+[weights]
+relevance = 40
+affiliate = 30
+search = 20
+timeliness = 10
+
+# Dùng để chọn trước tin gửi cho AI, và để chấm điểm khi chạy --no-ai.
+[keywords]
+topic = ["baking", "bake", "baker", "bakery", "bread", "sourdough", "cookie", "cake", "cupcake", "brownie", "muffin", "scone", "croissant", "pastry", "pie", "tart", "donut", "doughnut", "cinnamon roll", "dough", "flour", "yeast", "frosting", "icing", "dessert", "cheesecake", "pudding", "panettone"]
+buying = ["best", "review", "tested", "vs", "comparison", "mixer", "pan", "sheet", "oven", "scale", "thermometer", "mold", "tool", "equipment", "gadget", "gift", "recipe", "trend", "viral", "tiktok", "how to", "guide", "tips"]
+exclude = ["acquisition", "merger", "chief executive", "chief revenue officer", "earnings", "lawsuit", "recall"]
+
+# Nguồn tin. Thêm nguồn: chép một khối [[sources]]. enabled = false là đang tắt.
+
+[[sources]]
+name = "Bake Magazine"
+url = "https://www.bakemag.com/rss/articles"
+enabled = true
+
+[[sources]]
+name = "Sally's Baking Addiction"
+url = "https://sallysbakingaddiction.com/feed"
+enabled = true
+
+[[sources]]
+name = "Bigger Bolder Baking"
+url = "https://biggerbolderbaking.com/feed"
+enabled = true
+
+[[sources]]
+name = "Snack Food & Wholesale Bakery"
+url = "https://www.snackandbakery.com/rss/topic/2704-industry-news"
+enabled = true
+
+[[sources]]
+name = "Google News: home baking"
+url = "https://news.google.com/rss/search?q=%22home+baking%22+OR+%22baking+trend%22+OR+%22viral+dessert%22+when%3A3d&hl=en-US&gl=US&ceid=US:en"
+enabled = true
+
+[[sources]]
+name = "Google News: baking tools"
+url = "https://news.google.com/rss/search?q=%22stand+mixer%22+OR+%22baking+pan%22+OR+%22baking+tools%22+when%3A3d&hl=en-US&gl=US&ceid=US:en"
+enabled = true
+
+[[sources]]
+name = "Reddit r/Baking"
+url = "https://www.reddit.com/r/Baking/top/.rss?t=day"
+enabled = true
+
+[[sources]]
+name = "Reddit r/Breadit"
+url = "https://www.reddit.com/r/Breadit/top/.rss?t=day"
+enabled = true
+
+[[sources]]
+name = "Reddit r/Sourdough"
+url = "https://www.reddit.com/r/Sourdough/top/.rss?t=day"
+enabled = true

@@ -1,0 +1,44 @@
+name: Topic hằng ngày
+
+on:
+  schedule:
+    - cron: "17 0 * * *" # 07:17 sáng giờ Việt Nam (UTC+7)
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Lấy tin trong bao nhiêu giờ (để trống = theo cấu hình từng website)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: topic-agent
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Chạy agent cho mọi website
+        id: agent
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          HOURS: ${{ inputs.hours }}
+        run: python agent.py run ${HOURS:+--hours "$HOURS"}
+      - name: Lưu báo cáo
+        run: |
+          git config user.name "topic-agent"
+          git config user.email "topic-agent@users.noreply.github.com"
+          git add reports data
+          git diff --cached --quiet || (git commit -m "Báo cáo topic $(date -u +%F)" && git push)
+      - name: Báo lỗi nếu có website chạy hỏng
+        if: steps.agent.outcome == 'failure'
+        run: exit 1

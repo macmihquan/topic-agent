@@ -1,0 +1,13 @@
+# Cài đặt AI dùng chung cho mọi website.
+# KHÔNG ghi API key vào đây. Key đặt trong biến môi trường có tên ở api_key_env.
+[ai]
+# "openai" cũng dùng được với dịch vụ tương thích OpenAI, chỉ cần điền base_url.
+provider = "openai"
+model = "gpt-5-mini"
+api_key_env = "OPENAI_API_KEY"
+base_url = ""
+
+# Muốn dùng Claude thì thay 3 dòng provider, model, api_key_env bằng:
+# provider = "anthropic"
+# model = "claude-haiku-5-5"
+# api_key_env = "ANTHROPIC_API_KEY"
