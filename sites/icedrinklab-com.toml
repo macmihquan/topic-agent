@@ -1,0 +1,77 @@
+# Tạo bởi `python agent.py setup`. Bạn có thể sửa trực tiếp file này.
+
+# Agent chấm điểm tin dựa trên phần này.
+[site]
+url = "https://icedrinklab.com"
+sitemap_url = "https://icedrinklab.com/sitemap_index.xml"
+niche = "ice makers and drink appliances"
+description = "Spec-based comparisons and guides that help buyers choose, install and maintain ice makers, beverage refrigeration and frozen-drink appliances."
+audience = "US buyers comparing appliances for a home kitchen, home bar, party, office or patio"
+market = "US"
+affiliate_program = "Amazon Associates"
+affiliate_products = ["countertop ice makers", "undercounter ice makers", "commercial ice makers", "water dispensers with ice maker", "beverage refrigerators", "kegerators", "wine coolers", "mini fridges", "outdoor refrigerators", "chest freezers", "electric coolers", "slushie machines", "soda makers", "shaved ice machines", "ice crushers", "ice cream makers"]
+preferred_formats = ["product comparison", "buying guide", "how-to guide", "troubleshooting"]
+categories = ["Ice Makers", "Cooling & Storage", "Drink Makers", "Ice & Frozen Treats", "How It Works", "Installation", "Care & Maintenance", "Troubleshooting"]
+avoid = ["full-size kitchen refrigerators", "stock and earnings news", "recalls outside the United States unless US models are affected"]
+notes = []
+
+# window_hours: chỉ lấy tin trong khoảng này. min_score: ngưỡng điểm để thành topic.
+# max_candidates: số tin tối đa gửi cho AI mỗi lần. ideas: số topic tối đa mỗi lần.
+[run]
+window_hours = 72
+max_candidates = 40
+min_score = 6.0
+ideas = 5
+article_language = "English"
+language_code = "en"
+explain_language = "Vietnamese"
+
+# Tỷ trọng từng tiêu chí trong điểm cuối.
+[weights]
+relevance = 40
+affiliate = 30
+search = 20
+timeliness = 10
+
+# Dùng để chọn trước tin gửi cho AI, và để chấm điểm khi chạy --no-ai.
+[keywords]
+topic = ["ice maker", "ice machine", "nugget ice", "clear ice", "pebble ice", "ice", "kegerator", "beverage refrigerator", "beverage fridge", "beverage cooler", "wine cooler", "wine fridge", "mini fridge", "minifridge", "outdoor refrigerator", "chest freezer", "electric cooler", "slushie", "slushi", "frozen drink", "soda maker", "sodastream", "shaved ice", "ice crusher", "ice cream maker", "water dispenser"]
+buying = ["best", "review", "tested", "vs", "comparison", "launch", "launches", "new", "countertop", "undercounter", "portable", "smart", "recall", "recalled", "deal", "price", "ces", "self-cleaning", "capacity", "guide", "how to", "tips"]
+exclude = ["acquisition", "merger", "chief executive", "earnings", "lawsuit", "stock", "ice cream shop", "ice storm", "ice hockey"]
+
+# Nguồn tin. Thêm nguồn: chép một khối [[sources]]. enabled = false là đang tắt.
+
+[[sources]]
+name = "Google News: ice makers"
+url = "https://news.google.com/rss/search?q=%22ice+maker%22+OR+%22nugget+ice%22+OR+%22ice+machine%22+when%3A3d&hl=en-US&gl=US&ceid=US:en"
+enabled = true
+
+[[sources]]
+name = "Google News: beverage cooling"
+url = "https://news.google.com/rss/search?q=kegerator+OR+%22beverage+refrigerator%22+OR+%22wine+cooler%22+OR+%22mini+fridge%22+when%3A3d&hl=en-US&gl=US&ceid=US:en"
+enabled = true
+
+[[sources]]
+name = "Google News: frozen drink makers"
+url = "https://news.google.com/rss/search?q=%22slushie+machine%22+OR+%22frozen+drink+maker%22+OR+%22soda+maker%22+OR+%22ice+cream+maker%22+when%3A3d&hl=en-US&gl=US&ceid=US:en"
+enabled = true
+
+[[sources]]
+name = "Google News: appliance recalls"
+url = "https://news.google.com/rss/search?q=recall+%22ice+maker%22+OR+%22mini+fridge%22+OR+%22chest+freezer%22+when%3A3d&hl=en-US&gl=US&ceid=US:en"
+enabled = true
+
+[[sources]]
+name = "Reddit r/Appliances"
+url = "https://www.reddit.com/r/Appliances/top/.rss?t=day"
+enabled = true
+
+[[sources]]
+name = "Reddit r/icecreamery"
+url = "https://www.reddit.com/r/icecreamery/top/.rss?t=day"
+enabled = true
+
+[[sources]]
+name = "Reddit r/SodaStream"
+url = "https://www.reddit.com/r/SodaStream/top/.rss?t=day"
+enabled = true
